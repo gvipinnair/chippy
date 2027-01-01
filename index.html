@@ -19,8 +19,8 @@ button:hover{transform:translateY(-2px);box-shadow:0 12px 24px #c96c7844}
 button:focus-visible{outline:3px solid #b58b40;outline-offset:4px}
 .hidden{display:none!important}
 .panel{width:min(100%,720px);margin:auto;text-align:center;animation:rise .7s ease both}
-.video-wrap{background:#fff;border:8px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 55px #775b4a20}
-video{display:block;width:100%;max-height:72vh;background:#211b22}
+.video-wrap{width:min(100%,420px);margin:0 auto;background:#fff;border:6px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 55px #775b4a20}
+video{display:block;width:100%;height:auto;max-height:68svh;aspect-ratio:478/850;object-fit:contain;margin:0 auto;background:#211b22}
 .subtle{font-size:1.08rem;color:#8b6c72;line-height:1.6;margin:0 0 20px}
 .action-row{margin-top:22px;min-height:55px}
 .cake-area{position:relative;margin:30px auto 20px;width:min(92vw,520px);height:365px;display:flex;align-items:end;justify-content:center;padding-bottom:20px}
@@ -30,7 +30,7 @@ video{display:block;width:100%;max-height:72vh;background:#211b22}
 .layer:nth-child(even){background:linear-gradient(90deg,#a96a3e,#e8b86c 18%,#ffe1a0 50%,#e8b86c 82%,#a96a3e)}
 .layer:before{content:"";position:absolute;top:-5px;left:0;width:100%;height:13px;border-radius:50%;background:linear-gradient(#fff9ec,#f5d9c2);box-shadow:0 2px 3px #9b514422}
 .layer:after{content:"";position:absolute;left:12%;top:14px;width:8px;height:8px;border-radius:50%;background:#fff8e7;box-shadow:52px 7px #fff8e7,108px -2px #fff8e7,164px 8px #fff8e7,220px -2px #fff8e7}
-.layer:nth-child(1){width:96%}.layer:nth-child(2){width:96%}.layer:nth-child(3){width:96%}.layer:nth-child(4){width:96%}.layer:nth-child(5){width:96%}.layer:nth-child(6){width:96%}
+.layer:nth-child(1),.layer:nth-child(2),.layer:nth-child(3),.layer:nth-child(4),.layer:nth-child(5),.layer:nth-child(6){width:96%}
 .cake:before{content:"";position:absolute;top:-5px;left:1%;width:98%;height:24px;border-radius:50%;background:radial-gradient(ellipse,#fffdf1 0 58%,#f1d7c1 60% 100%);z-index:2;box-shadow:0 3px 5px #6f403322}
 .cake:after{content:"🍓　🍒　🍓";position:absolute;top:-29px;left:50%;transform:translateX(-50%);font-size:25px;white-space:nowrap;z-index:4;letter-spacing:2px}
 .candle{position:absolute;top:-55px;left:50%;transform:translateX(-50%);width:12px;height:50px;border-radius:5px;background:repeating-linear-gradient(135deg,#fff 0 7px,#e77d89 7px 13px);z-index:5;box-shadow:0 0 0 2px #fff7}
@@ -38,7 +38,8 @@ video{display:block;width:100%;max-height:72vh;background:#211b22}
 .knife{position:absolute;z-index:8;top:8px;right:5%;font-size:78px;transform:rotate(-28deg) translateY(-180px);opacity:0;transform-origin:70% 70%;pointer-events:none;text-shadow:0 5px 9px #34232b55}
 .cake-area.cutting .knife{animation:cut 1.5s ease-in-out forwards}
 .cake-area.cutting .cake{animation:split 1.4s 1s ease forwards}
-.cake-area.cut .cake{transform:translateX(-8px)}\n.cake-area.cut .cake:after{transform:translateX(-48%) rotate(-4deg)}
+.cake-area.cut .cake{transform:translateX(-8px)}
+.cake-area.cut .cake:after{transform:translateX(-48%) rotate(-4deg)}
 .cut-line{position:absolute;z-index:4;top:68px;left:50%;height:190px;width:3px;background:#fff9e8;opacity:0;transform:rotate(8deg)}
 .cake-area.cut .cut-line{opacity:1}
 .postcard{width:min(100%,560px);margin:24px auto 0;background:#fffdf8;padding:16px 16px 24px;border:1px solid #ead9c8;box-shadow:0 20px 55px #775b4a20;transform:rotate(-1deg);animation:rise .8s ease both}
@@ -49,7 +50,7 @@ video{display:block;width:100%;max-height:72vh;background:#211b22}
 @keyframes flicker{to{transform:translateX(-50%) rotate(8deg) scale(.9)}}
 @keyframes cut{0%{opacity:0;transform:rotate(-28deg) translateY(-180px)}35%{opacity:1}70%{transform:rotate(8deg) translateY(80px)}100%{opacity:0;transform:rotate(22deg) translateY(180px)}}
 @keyframes split{to{transform:translateX(-9px) rotate(-1deg)}}
-@media(max-width:480px){.cat{height:230px}.cake-area{height:300px}.cake{height:235px}.layer{height:34px}.knife{font-size:70px;right:0}}
+@media(max-width:480px){main{padding:20px 12px}.cat{height:230px}.video-wrap{width:min(100%,360px);border-width:5px;border-radius:20px}video{max-height:62svh}.cake-area{height:300px}.cake{height:235px}.layer{height:34px}.knife{font-size:70px;right:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}}
 </style>
 </head>
@@ -64,7 +65,7 @@ video{display:block;width:100%;max-height:72vh;background:#211b22}
 <section class="panel hidden" id="videoStage">
 <h1>Just for you, Chippy</h1>
 <p class="subtle">Take a little moment and enjoy this…</p>
-<div class="video-wrap"><video id="memoryVideo" playsinline controls preload="metadata"><source src="video.mp4" type="video/mp4">Your browser does not support this video.</video></div>
+<div class="video-wrap"><video id="memoryVideo" playsinline muted controls preload="metadata"><source src="video.mp4" type="video/mp4">Your browser does not support this video.</video></div>
 <div class="action-row"><button id="cakePrompt" class="hidden">You want cake? 🍰</button></div>
 </section>
 <section class="panel hidden" id="cakeStage">
@@ -83,7 +84,7 @@ video{display:block;width:100%;max-height:72vh;background:#211b22}
 <script>
 const $=id=>document.getElementById(id);
 function show(id){['welcome','videoStage','cakeStage','cardStage'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
-$('start').addEventListener('click',async()=>{show('videoStage');try{await $('memoryVideo').play()}catch(e){$('memoryVideo').setAttribute('controls','')}});
+$('start').addEventListener('click',async()=>{show('videoStage');$('memoryVideo').muted=true;try{await $('memoryVideo').play()}catch(e){$('memoryVideo').setAttribute('controls','')}});
 $('memoryVideo').addEventListener('ended',()=>$('cakePrompt').classList.remove('hidden'));
 $('cakePrompt').addEventListener('click',()=>show('cakeStage'));
 $('cutButton').addEventListener('click',()=>{const area=$('cakeArea');if(area.classList.contains('cut'))return;area.classList.add('cutting');$('cutButton').disabled=true;$('cutButton').textContent='A sweet slice for you…';setTimeout(()=>{area.classList.remove('cutting');area.classList.add('cut');$('openCard').classList.remove('hidden');$('cutButton').classList.add('hidden')},1550)});
