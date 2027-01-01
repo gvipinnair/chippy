@@ -22,24 +22,21 @@ button:focus-visible{outline:3px solid #b58b40;outline-offset:4px}
 .video-wrap{width:min(100%,420px);margin:0 auto;background:#fff;border:6px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 55px #775b4a20}
 video{display:block;width:100%;height:auto;max-height:68svh;aspect-ratio:478/850;object-fit:contain;margin:0 auto;background:#211b22}
 .action-row{margin-top:22px;min-height:55px}
-.cake-area{position:relative;margin:30px auto 20px;width:min(92vw,520px);height:365px;display:flex;align-items:end;justify-content:center;padding-bottom:20px}
-.cake-area:after{content:"";position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:min(390px,92%);height:24px;border-radius:50%;background:linear-gradient(#fff8ee,#d9b9a3);box-shadow:0 9px 15px #5a344022;z-index:0}
-.cake{position:relative;z-index:1;width:350px;height:278px;max-width:82vw;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;padding-bottom:12px;filter:drop-shadow(0 12px 12px #4c27302a)}
-.layer{height:39px;width:96%;background:linear-gradient(90deg,#9b4d42,#d98772 16%,#f0b8a0 48%,#d98772 82%,#9b4d42);border:2px solid #f7d9c8;border-radius:8px;margin-top:-2px;position:relative;box-shadow:inset 0 -8px 0 #7e393322,inset 0 4px 0 #fff8;overflow:visible}
-.layer:nth-child(even){background:linear-gradient(90deg,#a96a3e,#e8b86c 18%,#ffe1a0 50%,#e8b86c 82%,#a96a3e)}
-.layer:before{content:"";position:absolute;top:-5px;left:0;width:100%;height:13px;border-radius:50%;background:linear-gradient(#fff9ec,#f5d9c2);box-shadow:0 2px 3px #9b514422}
-.layer:after{content:"";position:absolute;left:12%;top:14px;width:8px;height:8px;border-radius:50%;background:#fff8e7;box-shadow:52px 7px #fff8e7,108px -2px #fff8e7,164px 8px #fff8e7,220px -2px #fff8e7}
-.layer:nth-child(1),.layer:nth-child(2),.layer:nth-child(3),.layer:nth-child(4),.layer:nth-child(5),.layer:nth-child(6){width:96%}
-.cake:before{content:"";position:absolute;top:-5px;left:1%;width:98%;height:24px;border-radius:50%;background:radial-gradient(ellipse,#fffdf1 0 58%,#f1d7c1 60% 100%);z-index:2;box-shadow:0 3px 5px #6f403322}
-.cake:after{content:"🍓　🍒　🍓";position:absolute;top:-29px;left:50%;transform:translateX(-50%);font-size:25px;white-space:nowrap;z-index:4;letter-spacing:2px}
-.candle{position:absolute;top:-55px;left:50%;transform:translateX(-50%);width:12px;height:50px;border-radius:5px;background:repeating-linear-gradient(135deg,#fff 0 7px,#e77d89 7px 13px);z-index:5;box-shadow:0 0 0 2px #fff7}
-.flame{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:14px;height:20px;background:radial-gradient(ellipse at 50% 65%,#fff4b0 0 20%,#ffb94d 48%,#f0783e 70%);border-radius:70% 30% 65% 35%;animation:flicker .65s infinite alternate}
-.knife{position:absolute;z-index:8;top:8px;right:5%;font-size:78px;transform:rotate(-28deg) translateY(-180px);opacity:0;transform-origin:70% 70%;pointer-events:none;text-shadow:0 5px 9px #34232b55}
+.cake-area{position:relative;margin:28px auto 20px;width:min(92vw,520px);height:350px;display:flex;align-items:end;justify-content:center;padding-bottom:30px}
+.cake-area:after{content:"";position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:min(360px,88%);height:25px;border-radius:50%;background:#d9bca9;filter:blur(2px);opacity:.55}
+.cake{position:relative;z-index:1;width:min(340px,82vw);height:220px;display:flex;align-items:end;justify-content:center;filter:drop-shadow(0 15px 12px #6d3e3525);transition:transform .5s ease}
+.cake-body{position:absolute;bottom:0;width:100%;height:170px;border-radius:22px 22px 34px 34px;background:linear-gradient(90deg,#b96b54 0%,#e9a58b 18%,#f5c6ad 50%,#e9a58b 82%,#b96b54 100%);border:3px solid #f7d8c7;box-shadow:inset 0 -16px 0 #a9554830,inset 0 8px 12px #fff8}
+.cake-body:before{content:"";position:absolute;left:0;right:0;top:48%;height:18px;background:linear-gradient(#fff0d9,#f4c8a9);border-top:3px solid #fff5e8;border-bottom:3px solid #d98b72}
+.frosting{position:absolute;z-index:2;top:38px;left:-5px;width:calc(100% + 10px);height:48px;border-radius:50% 50% 18px 18px;background:linear-gradient(180deg,#fffdf4,#f9e8d8 75%,#f1cdb9);box-shadow:0 5px 7px #8a514322}
+.frosting:after{content:"";position:absolute;left:7%;right:7%;top:28px;height:35px;background:radial-gradient(ellipse at 8% 0,#f9e8d8 0 15px,transparent 16px),radial-gradient(ellipse at 30% 0,#f9e8d8 0 11px,transparent 12px),radial-gradient(ellipse at 53% 0,#f9e8d8 0 16px,transparent 17px),radial-gradient(ellipse at 77% 0,#f9e8d8 0 12px,transparent 13px),radial-gradient(ellipse at 95% 0,#f9e8d8 0 15px,transparent 16px)}
+.berries{position:absolute;z-index:4;top:15px;left:50%;transform:translateX(-50%);font-size:34px;white-space:nowrap;letter-spacing:5px;text-shadow:0 3px 3px #6b302533}
+.candle{position:absolute;z-index:5;top:-12px;left:50%;transform:translateX(-50%);width:13px;height:54px;border-radius:6px;background:repeating-linear-gradient(135deg,#fff 0 8px,#e77d89 8px 15px);box-shadow:0 0 0 2px #fff8,0 3px 5px #6d3e3530}
+.flame{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:17px;height:24px;background:radial-gradient(ellipse at 50% 68%,#fff9c8 0 20%,#ffc45c 48%,#ef8147 75%);border-radius:70% 30% 65% 35%;animation:flicker .65s infinite alternate;box-shadow:0 0 18px #ffb84e88}
+.knife{position:absolute;z-index:8;top:5px;right:5%;font-size:70px;transform:rotate(-28deg) translateY(-180px);opacity:0;transform-origin:70% 70%;pointer-events:none;text-shadow:0 5px 9px #34232b55}
 .cake-area.cutting .knife{animation:cut 1.5s ease-in-out forwards}
 .cake-area.cutting .cake{animation:split 1.4s 1s ease forwards}
-.cake-area.cut .cake{transform:translateX(-8px)}
-.cake-area.cut .cake:after{transform:translateX(-48%) rotate(-4deg)}
-.cut-line{position:absolute;z-index:4;top:68px;left:50%;height:190px;width:3px;background:#fff9e8;opacity:0;transform:rotate(8deg)}
+.cake-area.cut .cake{transform:translateX(-8px) rotate(-1deg)}
+.cut-line{position:absolute;z-index:4;top:95px;left:50%;height:145px;width:3px;background:#fff9e8;opacity:0;transform:rotate(8deg)}
 .cake-area.cut .cut-line{opacity:1}
 .postcard{width:min(100%,560px);margin:24px auto 0;background:#fffdf8;padding:16px 16px 24px;border:1px solid #ead9c8;box-shadow:0 20px 55px #775b4a20;transform:rotate(-1deg);animation:rise .8s ease both}
 .postcard img{display:block;width:100%;max-height:460px;object-fit:contain;background:#f7f0e8}
@@ -49,7 +46,7 @@ video{display:block;width:100%;height:auto;max-height:68svh;aspect-ratio:478/850
 @keyframes flicker{to{transform:translateX(-50%) rotate(8deg) scale(.9)}}
 @keyframes cut{0%{opacity:0;transform:rotate(-28deg) translateY(-180px)}35%{opacity:1}70%{transform:rotate(8deg) translateY(80px)}100%{opacity:0;transform:rotate(22deg) translateY(180px)}}
 @keyframes split{to{transform:translateX(-9px) rotate(-1deg)}}
-@media(max-width:480px){main{padding:20px 12px}.cat{height:230px}.video-wrap{width:min(100%,360px);border-width:5px;border-radius:20px}video{max-height:62svh}.cake-area{height:300px}.cake{height:235px}.layer{height:34px}.knife{font-size:70px;right:0}}
+@media(max-width:480px){main{padding:20px 12px}.cat{height:230px}.video-wrap{width:min(100%,360px);border-width:5px;border-radius:20px}video{max-height:62svh}.cake-area{height:300px}.cake{height:190px}.cake-body{height:145px}.frosting{top:28px}.berries{top:8px;font-size:29px}.knife{font-size:62px;right:0}}.cat{height:230px}.video-wrap{width:min(100%,360px);border-width:5px;border-radius:20px}video{max-height:62svh}.cake-area{height:300px}.cake{height:235px}.layer{height:34px}.knife{font-size:70px;right:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}}
 </style>
 </head>
@@ -67,9 +64,7 @@ video{display:block;width:100%;height:auto;max-height:68svh;aspect-ratio:478/850
 <div class="action-row"><button id="cakePrompt" class="hidden">You want cake? 🍰</button></div>
 </section>
 <section class="panel hidden" id="cakeStage">
-<div class="cake-area" id="cakeArea"><div class="knife" aria-hidden="true">🔪</div><div class="cake" aria-label="A six-layer celebration cake">
-<div class="layer"></div><div class="layer"></div><div class="layer"></div><div class="layer"></div><div class="layer"></div><div class="layer"></div>
-<div class="candle"><span class="flame"></span></div></div><div class="cut-line"></div></div>
+<div class="cake-area" id="cakeArea"><div class="knife" aria-hidden="true">🔪</div><div class="cake" aria-label="A decorated strawberry cream celebration cake"><div class="cake-body"></div><div class="frosting"></div><div class="berries">🍓　🍒　🍓</div><div class="candle"><span class="flame"></span></div></div><div class="cut-line"></div></div>
 <button id="cutButton">Cut the cake ✨</button><div class="action-row"><button id="openCard" class="hidden">Open your postcard 💌</button></div>
 </section>
 <section class="panel hidden" id="cardStage">
