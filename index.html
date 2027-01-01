@@ -45,6 +45,7 @@ video{width:100%;height:100%;object-fit:contain;display:block}
 .postcard img{display:block;width:100%;max-height:48dvh;object-fit:contain;background:#f7f0e8}
 .postcard h2{margin:16px 6px 8px;font-weight:500;font-style:italic;font-size:clamp(1.5rem,7vw,2.1rem);color:#a84f61}
 .postcard p{padding:0 8px;font-size:1rem}
+#mute{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;z-index:11;width:48px;height:48px;border-radius:50%;border:1px solid #ead9c8;background:#fffdf8d9}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
 
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
@@ -96,6 +97,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
     <p>May your year be filled with soft moments, bright smiles, beautiful surprises, and everything your heart is wishing for. Keep shining!</p>
   </div>
 </section>
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<button id="mute" aria-label="Turn music off" hidden>🔊</button>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <script>
@@ -109,7 +112,13 @@ $('tapPlay').onclick=play;
 $('replay').onclick=()=>{video.currentTime=0;play()};
 video.onended=ended;
 video.onerror=ended;                                       // never leave her stuck
-$('toCake').onclick=()=>{video.pause();show('cakeStage')};
+// background music starts when she leaves the video (a tap, so phones allow the sound)
+const music=$('music'),mute=$('mute');
+music.volume=.7;
+function label(){const on=!music.paused;mute.textContent=on?'🔊':'🔇';mute.setAttribute('aria-label',on?'Turn music off':'Turn music on')}
+music.onplay=music.onpause=label;
+mute.onclick=()=>{music.paused?music.play().catch(()=>{}):music.pause()};
+$('toCake').onclick=()=>{video.pause();show('cakeStage');mute.hidden=false;music.play().catch(label)};
 
 let step=0;
 $('action').onclick=()=>{
