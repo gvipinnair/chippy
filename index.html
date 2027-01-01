@@ -2,84 +2,161 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff4eb">
 <title>A little surprise for Chippy ✨</title>
 <style>
-:root{--ink:#4a3440;--rose:#d96f79}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#ffe8e0 0,transparent 32%),radial-gradient(circle at 85% 85%,#f7e4dc 0,transparent 34%),#fff9f2;color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
-main{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
-.scene{width:min(100%,760px);text-align:center;animation:rise .8s ease both}
-h1{font-weight:500;font-size:clamp(2rem,6vw,3.5rem);margin:0 0 12px;letter-spacing:.02em}
-.note{font-size:clamp(1rem,3vw,1.25rem);color:#86636b;margin:0 auto 22px;line-height:1.6}
-.cat{width:min(230px,58vw);height:260px;object-fit:contain;border-radius:24px;filter:drop-shadow(0 14px 18px #795b4b22);margin:0 auto 22px}
-button{border:0;border-radius:999px;padding:14px 28px;background:var(--rose);color:white;font:600 1rem system-ui;letter-spacing:.02em;box-shadow:0 8px 20px #c96c7838;cursor:pointer;transition:transform .2s,box-shadow .2s}
-button:hover{transform:translateY(-2px);box-shadow:0 12px 24px #c96c7844}
+:root{--ink:#4a3440;--rose:#d96f79;--soft:#86636b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(circle at 15% 8%,#ffe3da 0,transparent 38%),radial-gradient(circle at 90% 90%,#f8dfe4 0,transparent 40%),#fff8f1;color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+.stage{display:none;min-height:100vh;min-height:100dvh;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:max(18px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom))}
+.stage.on{display:flex;animation:rise .7s ease both}
+h1{margin:0;font-weight:500;font-style:italic;font-size:clamp(1.9rem,8.5vw,3rem);line-height:1.2}
+p{margin:0;color:var(--soft);font-size:1.08rem;line-height:1.6}
+button{font:600 1.05rem system-ui,sans-serif;cursor:pointer}
+.btn{border:0;border-radius:99px;min-height:54px;padding:15px 34px;color:#fff;background:linear-gradient(135deg,#e8848d,#c95f78);box-shadow:0 10px 24px #c96c784d;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.65}
 button:focus-visible{outline:3px solid #b58b40;outline-offset:4px}
-.hidden{display:none!important}
-.panel{width:min(100%,720px);margin:auto;text-align:center;animation:rise .7s ease both}
-.video-wrap{width:min(100%,420px);margin:0 auto;background:#fff;border:6px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 55px #775b4a20}
-video{display:block;width:100%;height:auto;max-height:68svh;aspect-ratio:478/850;object-fit:contain;margin:0 auto;background:#211b22}
-.action-row{margin-top:22px;min-height:55px}
-.cake-area{position:relative;margin:28px auto 20px;width:min(92vw,520px);height:350px;display:flex;align-items:end;justify-content:center;padding-bottom:30px}
-.cake-area:after{content:"";position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:min(360px,88%);height:25px;border-radius:50%;background:#d9bca9;filter:blur(2px);opacity:.55}
-.cake{position:relative;z-index:1;width:min(340px,82vw);height:220px;display:flex;align-items:end;justify-content:center;filter:drop-shadow(0 15px 12px #6d3e3525);transition:transform .5s ease}
-.cake-body{position:absolute;bottom:0;width:100%;height:170px;border-radius:22px 22px 34px 34px;background:linear-gradient(90deg,#b96b54 0%,#e9a58b 18%,#f5c6ad 50%,#e9a58b 82%,#b96b54 100%);border:3px solid #f7d8c7;box-shadow:inset 0 -16px 0 #a9554830,inset 0 8px 12px #fff8}
-.cake-body:before{content:"";position:absolute;left:0;right:0;top:48%;height:18px;background:linear-gradient(#fff0d9,#f4c8a9);border-top:3px solid #fff5e8;border-bottom:3px solid #d98b72}
-.frosting{position:absolute;z-index:2;top:38px;left:-5px;width:calc(100% + 10px);height:48px;border-radius:50% 50% 18px 18px;background:linear-gradient(180deg,#fffdf4,#f9e8d8 75%,#f1cdb9);box-shadow:0 5px 7px #8a514322}
-.frosting:after{content:"";position:absolute;left:7%;right:7%;top:28px;height:35px;background:radial-gradient(ellipse at 8% 0,#f9e8d8 0 15px,transparent 16px),radial-gradient(ellipse at 30% 0,#f9e8d8 0 11px,transparent 12px),radial-gradient(ellipse at 53% 0,#f9e8d8 0 16px,transparent 17px),radial-gradient(ellipse at 77% 0,#f9e8d8 0 12px,transparent 13px),radial-gradient(ellipse at 95% 0,#f9e8d8 0 15px,transparent 16px)}
-.berries{position:absolute;z-index:4;top:15px;left:50%;transform:translateX(-50%);font-size:34px;white-space:nowrap;letter-spacing:5px;text-shadow:0 3px 3px #6b302533}
-.candle{position:absolute;z-index:5;top:-12px;left:50%;transform:translateX(-50%);width:13px;height:54px;border-radius:6px;background:repeating-linear-gradient(135deg,#fff 0 8px,#e77d89 8px 15px);box-shadow:0 0 0 2px #fff8,0 3px 5px #6d3e3530}
-.flame{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:17px;height:24px;background:radial-gradient(ellipse at 50% 68%,#fff9c8 0 20%,#ffc45c 48%,#ef8147 75%);border-radius:70% 30% 65% 35%;animation:flicker .65s infinite alternate;box-shadow:0 0 18px #ffb84e88}
-.knife{position:absolute;z-index:8;top:5px;right:5%;font-size:70px;transform:rotate(-28deg) translateY(-180px);opacity:0;transform-origin:70% 70%;pointer-events:none;text-shadow:0 5px 9px #34232b55}
-.cake-area.cutting .knife{animation:cut 1.5s ease-in-out forwards}
-.cake-area.cutting .cake{animation:split 1.4s 1s ease forwards}
-.cake-area.cut .cake{transform:translateX(-8px) rotate(-1deg)}
-.cut-line{position:absolute;z-index:4;top:95px;left:50%;height:145px;width:3px;background:#fff9e8;opacity:0;transform:rotate(8deg)}
-.cake-area.cut .cut-line{opacity:1}
-.postcard{width:min(100%,560px);margin:24px auto 0;background:#fffdf8;padding:16px 16px 24px;border:1px solid #ead9c8;box-shadow:0 20px 55px #775b4a20;transform:rotate(-1deg);animation:rise .8s ease both}
-.postcard img{display:block;width:100%;max-height:460px;object-fit:contain;background:#f7f0e8}
-.postcard h2{font-weight:500;font-size:clamp(1.7rem,5vw,2.6rem);margin:20px 0 6px;color:#a84f61}
-.postcard p{margin:0;color:#80636a;font-size:1.08rem;line-height:1.6}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@keyframes flicker{to{transform:translateX(-50%) rotate(8deg) scale(.9)}}
-@keyframes cut{0%{opacity:0;transform:rotate(-28deg) translateY(-180px)}35%{opacity:1}70%{transform:rotate(8deg) translateY(80px)}100%{opacity:0;transform:rotate(22deg) translateY(180px)}}
-@keyframes split{to{transform:translateX(-9px) rotate(-1deg)}}
-@media(max-width:480px){main{padding:20px 12px}.cat{height:230px}.video-wrap{width:min(100%,360px);border-width:5px;border-radius:20px}video{max-height:62svh}.cake-area{height:300px}.cake{height:190px}.cake-body{height:145px}.frosting{top:28px}.berries{top:8px;font-size:29px}.knife{font-size:62px;right:0}}.cat{height:230px}.video-wrap{width:min(100%,360px);border-width:5px;border-radius:20px}video{max-height:62svh}.cake-area{height:300px}.cake{height:235px}.layer{height:34px}.knife{font-size:70px;right:0}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}}
+[hidden]{display:none!important}
+
+.monkey{width:min(74vw,330px,42vh);aspect-ratio:379/473;object-fit:cover;border-radius:999px 999px 28px 28px;border:8px solid #fff;box-shadow:0 22px 45px #7a4a3b33;animation:float 3.5s ease-in-out infinite}
+
+#videoStage{background:#150f16;color:#fff;gap:0;padding:0}
+.phone{position:relative;width:min(100vw,calc(100dvh*478/850));aspect-ratio:478/850;max-height:100dvh}
+video{width:100%;height:100%;object-fit:contain;display:block}
+.overlay{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 12px}
+.ghost{border:1px solid #fff8;border-radius:99px;min-height:46px;padding:10px 20px;color:#fff;background:#0007}
+
+.cakebox{width:min(92vw,430px,54vh)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .5s ease-in-out infinite alternate;transition:opacity .25s}
+.smoke{opacity:0}
+.out .flame,.out .glow{opacity:0;animation:none}
+.out .smoke{animation:smoke 1.6s ease-out forwards}
+#knife{opacity:0}
+.cutting #knife{animation:cut 1.3s ease-in-out forwards}
+#gap,#slice{opacity:0}
+.done #gap{opacity:1;transition:opacity .3s}
+.done #slice{animation:serve 1.1s cubic-bezier(.3,1.3,.5,1) forwards}
+
+.envelope{border:0;background:none;padding:0;width:min(76vw,320px);animation:float 2.8s ease-in-out infinite}
+.postcard{width:min(100%,430px);background:#fffdf8;padding:12px 12px 20px;border:1px solid #ead9c8;border-radius:10px;box-shadow:0 22px 50px #775b4a2e;animation:pop .8s cubic-bezier(.2,1.2,.4,1) both}
+.postcard img{display:block;width:100%;max-height:48dvh;object-fit:contain;background:#f7f0e8}
+.postcard h2{margin:16px 6px 8px;font-weight:500;font-style:italic;font-size:clamp(1.5rem,7vw,2.1rem);color:#a84f61}
+.postcard p{padding:0 8px;font-size:1rem}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-6deg)}}
+@keyframes flicker{to{transform:rotate(7deg) scale(.88,1.1)}}
+@keyframes smoke{0%{opacity:.8}100%{opacity:0;transform:translateY(-38px)}}
+@keyframes cut{0%{opacity:0;transform:translateY(-150px)}20%{opacity:1}65%,80%{opacity:1;transform:translateY(40px)}100%{opacity:0;transform:translateY(-40px)}}
+@keyframes serve{0%{opacity:1;transform:translate(0,0)}100%{opacity:1;transform:translate(112px,70px)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
-<main>
-<section class="scene" id="welcome">
-<h1>A little note for you, Chippy ♡</h1>
-<p class="note">A tiny surprise, made with lots of love.</p>
-<img class="cat" src="cat.gif" alt="A fluffy cat sticking out its tongue">
-<button id="start">Shall we start?</button>
+<section class="stage on" id="welcome">
+  <h1>A little note for you,<br>Chippy ♡</h1>
+  <img class="monkey" src="monkey.PNG" alt="A baby monkey holding out a red rose">
+  <p>A tiny surprise, made with lots of love.</p>
+  <button class="btn" id="start">Shall we start?</button>
 </section>
-<section class="panel hidden" id="videoStage">
-<h1>For you, Chippy</h1>
-<div class="video-wrap"><video id="memoryVideo" playsinline muted controls preload="metadata"><source src="video.mp4" type="video/mp4">Your browser does not support this video.</video></div>
-<div class="action-row"><button id="cakePrompt" class="hidden">You want cake? 🍰</button></div>
+
+<section class="stage" id="videoStage">
+  <div class="phone">
+    <video id="video" src="video.mp4" playsinline preload="auto"></video>
+    <div class="overlay">
+      <button class="ghost" id="tapPlay" hidden>▶ Tap to play</button>
+      <button class="ghost" id="replay" hidden>↻ Watch again</button>
+      <button class="btn" id="toCake" hidden>You want cake? 🍰</button>
+    </div>
+  </div>
 </section>
-<section class="panel hidden" id="cakeStage">
-<div class="cake-area" id="cakeArea"><div class="knife" aria-hidden="true">🔪</div><div class="cake" aria-label="A decorated strawberry cream celebration cake"><div class="cake-body"></div><div class="frosting"></div><div class="berries">🍓　🍒　🍓</div><div class="candle"><span class="flame"></span></div></div><div class="cut-line"></div></div>
-<button id="cutButton">Cut the cake ✨</button><div class="action-row"><button id="openCard" class="hidden">Open your postcard 💌</button></div>
+
+<section class="stage" id="cakeStage">
+  <h1 id="cakeTitle">Make a wish ✨</h1>
+  <div class="cakebox" id="cake">
+  <svg viewBox="0 0 360 380" role="img" aria-label="A two tier strawberry cake with three candles">
+    <defs>
+      <linearGradient id="pink" x1="0" x2="1"><stop offset="0" stop-color="#d9788a"/><stop offset=".3" stop-color="#f6a9b4"/><stop offset=".55" stop-color="#ffc3ca"/><stop offset="1" stop-color="#d07083"/></linearGradient>
+      <linearGradient id="cream" x1="0" x2="1"><stop offset="0" stop-color="#f0d5bd"/><stop offset=".45" stop-color="#fffaf0"/><stop offset="1" stop-color="#e9c9b0"/></linearGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#ffd36b" stop-opacity=".75"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+      <g id="berry"><path d="M0 14C-9 8-14-1-9-7Q-4-11 0-7Q4-11 9-7C14-1 9 8 0 14Z" fill="#d8334a"/><path d="M-7-8L0-5L7-8L2-9L0-13L-2-9Z" fill="#4f8a47"/><g fill="#ffd9a0"><circle cx="-4" r="1"/><circle cx="4" cy="1" r="1"/><circle cy="6" r="1"/></g></g>
+    </defs>
+    <!-- stand -->
+    <ellipse cx="180" cy="356" rx="96" ry="13" fill="#d8bca8"/><path d="M150 322h60l14 32h-88z" fill="#ead6c4"/><ellipse cx="180" cy="318" rx="165" ry="25" fill="#f6e8da" stroke="#dcc0a8" stroke-width="3"/>
+    <!-- bottom tier -->
+    <path d="M50 222V300C50 336 310 336 310 300V222Z" fill="url(#pink)"/><path d="M50 270C50 306 310 306 310 270V284C310 320 50 320 50 284Z" fill="url(#cream)"/>
+    <ellipse cx="180" cy="222" rx="130" ry="26" fill="url(#cream)"/>
+    <path d="M50 222C50 258 310 258 310 222v16q-10 24-22 4q-8 40-25 10q-14 20-28 8q-10 38-27 5q-18 16-34 5q-14 40-31-1q-15 20-31-5q-10 32-27-4q-14 18-25-6q-16 26-30-8Z" fill="url(#cream)"/>
+    <!-- top tier -->
+    <path d="M95 152V214C95 240 265 240 265 214V152Z" fill="url(#pink)"/>
+    <ellipse cx="180" cy="152" rx="85" ry="19" fill="url(#cream)"/>
+    <path d="M95 152C95 178 265 178 265 152v12q-9 26-22 5q-10 34-26 6q-14 14-26 5q-12 36-28 0q-15 16-29-3q-12 28-26-5q-16 18-27-8Z" fill="url(#cream)"/>
+    <g transform="translate(138 114)"><circle class="glow" cy="-24" r="30" fill="url(#halo)"/><rect x="-4.5" y="-6" width="9" height="44" rx="3" fill="#fff"/><path d="M-4.5 4l9-6v7l-9 6zM-4.5 20l9-6v7l-9 6z" fill="#e77d89"/><path d="M0-6v-5" stroke="#5a3b33" stroke-width="2"/><g class="flame"><path d="M0-34C9-22 9-11 0-10C-9-11-9-22 0-34Z" fill="#ffab3d"/><path d="M0-25C4-19 4-13 0-13C-4-13-4-19 0-25Z" fill="#fff3b0"/></g><path class="smoke" d="M0-12c-8-8 8-12 0-22" fill="none" stroke="#a99" stroke-width="2.5" stroke-linecap="round"/></g>
+    <g transform="translate(180 106)"><circle class="glow" cy="-24" r="30" fill="url(#halo)"/><rect x="-4.5" y="-6" width="9" height="44" rx="3" fill="#fff"/><path d="M-4.5 4l9-6v7l-9 6zM-4.5 20l9-6v7l-9 6z" fill="#e77d89"/><path d="M0-6v-5" stroke="#5a3b33" stroke-width="2"/><g class="flame"><path d="M0-34C9-22 9-11 0-10C-9-11-9-22 0-34Z" fill="#ffab3d"/><path d="M0-25C4-19 4-13 0-13C-4-13-4-19 0-25Z" fill="#fff3b0"/></g><path class="smoke" d="M0-12c-8-8 8-12 0-22" fill="none" stroke="#a99" stroke-width="2.5" stroke-linecap="round"/></g>
+    <g transform="translate(222 114)"><circle class="glow" cy="-24" r="30" fill="url(#halo)"/><rect x="-4.5" y="-6" width="9" height="44" rx="3" fill="#fff"/><path d="M-4.5 4l9-6v7l-9 6zM-4.5 20l9-6v7l-9 6z" fill="#e77d89"/><path d="M0-6v-5" stroke="#5a3b33" stroke-width="2"/><g class="flame"><path d="M0-34C9-22 9-11 0-10C-9-11-9-22 0-34Z" fill="#ffab3d"/><path d="M0-25C4-19 4-13 0-13C-4-13-4-19 0-25Z" fill="#fff3b0"/></g><path class="smoke" d="M0-12c-8-8 8-12 0-22" fill="none" stroke="#a99" stroke-width="2.5" stroke-linecap="round"/></g>
+    <use href="#berry" x="112" y="148"/><use href="#berry" x="159" y="163"/><use href="#berry" x="203" y="163"/><use href="#berry" x="248" y="148"/>
+    <use href="#berry" x="70" y="217"/><use href="#berry" x="290" y="217"/><use href="#berry" x="118" y="241"/><use href="#berry" x="242" y="241"/>
+    <!-- cut opening -->
+    <g id="gap"><path d="M154 247L206 247V324Q180 327 154 324Z" fill="#f3cd8e"/><path d="M154 268h52M154 297h52" stroke="#fff6e6" stroke-width="9"/><path d="M154 282h52" stroke="#d8526a" stroke-width="6"/><path d="M154 247v77" stroke="#b9785a" stroke-width="3" opacity=".5"/></g>
+    <!-- served slice -->
+    <g id="slice"><ellipse cx="192" cy="327" rx="48" ry="11" fill="#fff" stroke="#dcc0a8" stroke-width="2"/><path d="M156 264L216 248L228 262V312L168 326L156 312Z" fill="#f3cd8e"/><path d="M168 278v48l-12-14v-48z" fill="#e39aa4"/><path d="M168 278L228 262M168 294L228 278" stroke="#fff6e6" stroke-width="8"/><path d="M168 309L228 294" stroke="#d8526a" stroke-width="6"/><path d="M156 264L216 248L228 262L168 278Z" fill="#fffaf0"/><use href="#berry" x="196" y="252"/></g>
+    <g id="knife"><path d="M174 150h12V245q-6 16-12 0Z" fill="#dfe5ea" stroke="#9aa6b0" stroke-width="1.5"/><rect x="172" y="104" width="16" height="48" rx="7" fill="#7a4a3b"/></g>
+  </svg>
+  </div>
+  <button class="btn" id="action">Blow the candles 🌬️</button>
 </section>
-<section class="panel hidden" id="cardStage">
-<div class="postcard hidden" id="postcard"><img src="chippy-photo.webp" alt="A portrait illustration for Chippy"><h2>Happy New Year, Chippy! ✨</h2><p>May your year be filled with soft moments, bright smiles, beautiful surprises, and everything your heart is wishing for. Keep shining!</p></div>
-<button id="revealCard">Open 💗</button>
+
+<section class="stage" id="cardStage">
+  <button class="envelope" id="envelope" aria-label="Open your postcard">
+    <svg viewBox="0 0 320 220"><rect x="6" y="10" width="308" height="200" rx="14" fill="#f3b9bd"/><path d="M6 206L130 105h60l124 101" fill="#f8cdd0"/><path d="M8 16L160 138L312 16" fill="#eea6ae" stroke="#fff4" stroke-width="3"/><circle cx="160" cy="132" r="27" fill="#b9455c"/><path d="M160 146c-22-14-13-31 0-19c13-12 22 5 0 19Z" fill="#fff"/></svg>
+  </button>
+  <p id="hint">Your postcard is here. Tap to open 💌</p>
+  <div class="postcard" id="postcard" hidden>
+    <img src="chippy-photo.webp" alt="A portrait illustration of Chippy">
+    <h2>Happy New Year, Chippy! ✨</h2>
+    <p>May your year be filled with soft moments, bright smiles, beautiful surprises, and everything your heart is wishing for. Keep shining!</p>
+  </div>
 </section>
-</main>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
 <script>
 const $=id=>document.getElementById(id);
-function show(id){['welcome','videoStage','cakeStage','cardStage'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
-$('start').addEventListener('click',async()=>{show('videoStage');$('memoryVideo').muted=true;try{await $('memoryVideo').play()}catch(e){$('memoryVideo').setAttribute('controls','')}});
-$('memoryVideo').addEventListener('ended',()=>$('cakePrompt').classList.remove('hidden'));
-$('cakePrompt').addEventListener('click',()=>show('cakeStage'));
-$('cutButton').addEventListener('click',()=>{const area=$('cakeArea');if(area.classList.contains('cut'))return;area.classList.add('cutting');$('cutButton').disabled=true;$('cutButton').textContent='A sweet slice for you…';setTimeout(()=>{area.classList.remove('cutting');area.classList.add('cut');$('openCard').classList.remove('hidden');$('cutButton').classList.add('hidden')},1550)});
-$('openCard').addEventListener('click',()=>show('cardStage'));
-$('revealCard').addEventListener('click',()=>{$('postcard').classList.remove('hidden');$('revealCard').classList.add('hidden')});
+const video=$('video');
+function show(id){document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+function ended(){$('toCake').hidden=false;$('replay').hidden=false}
+function play(){$('tapPlay').hidden=true;$('replay').hidden=true;video.play().catch(()=>$('tapPlay').hidden=false)}
+$('start').onclick=()=>{show('videoStage');play()};       // a tap, so sound is allowed
+$('tapPlay').onclick=play;
+$('replay').onclick=()=>{video.currentTime=0;play()};
+video.onended=ended;
+video.onerror=ended;                                       // never leave her stuck
+$('toCake').onclick=()=>{video.pause();show('cakeStage')};
+
+let step=0;
+$('action').onclick=()=>{
+  const cake=$('cake'),b=$('action');
+  if(step===0){step=1;cake.classList.add('out');$('cakeTitle').textContent='Your wish is on its way 💫';b.textContent='Cut the cake 🔪'}
+  else if(step===1){step=2;b.disabled=true;cake.classList.add('cutting');
+    setTimeout(()=>{cake.classList.add('done');confetti();$('cakeTitle').textContent='A sweet slice for you 🍰';b.disabled=false;b.textContent='Open your postcard 💌'},1100)}
+  else show('cardStage');
+};
+$('envelope').onclick=()=>{$('envelope').hidden=true;$('hint').hidden=true;$('postcard').hidden=false;confetti()};
+
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=$('confetti'),g=c.getContext('2d'),w=c.width=innerWidth,h=c.height=innerHeight;
+  const bits=Array.from({length:130},(_,i)=>({x:w/2,y:h*.55,vx:(Math.random()-.5)*11,vy:-Math.random()*14-3,r:Math.random()*6,c:`hsl(${i*47%360},85%,68%)`}));
+  const t0=performance.now();let last=t0;
+  (function tick(now){const k=Math.max(0,Math.min(3,(now-last)/16.7));last=now;g.clearRect(0,0,w,h);
+    for(const p of bits){p.vy+=.28*k;p.vx*=.99;p.x+=p.vx*k;p.y+=p.vy*k;p.r+=.15*k;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-4,-6,8,12*Math.abs(Math.cos(p.r))+2);g.restore()}
+    if(now-t0<3200)requestAnimationFrame(tick);else g.clearRect(0,0,w,h)})(t0);
+}
 </script>
-</body></html>
+</body>
+</html>
