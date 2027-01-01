@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff4eb">
+<title>A little surprise for Chippy ✨</title>
+<style>
+:root{--ink:#4a3440;--rose:#d96f79}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#ffe8e0 0,transparent 32%),radial-gradient(circle at 85% 85%,#f7e4dc 0,transparent 34%),#fff9f2;color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+main{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
+.scene{width:min(100%,760px);text-align:center;animation:rise .8s ease both}
+h1{font-weight:500;font-size:clamp(2rem,6vw,3.5rem);margin:0 0 12px;letter-spacing:.02em}
+.note{font-size:clamp(1rem,3vw,1.25rem);color:#86636b;margin:0 auto 22px;line-height:1.6}
+.cat{width:min(230px,58vw);height:260px;object-fit:contain;border-radius:24px;filter:drop-shadow(0 14px 18px #795b4b22);margin:0 auto 22px}
+button{border:0;border-radius:999px;padding:14px 28px;background:var(--rose);color:white;font:600 1rem system-ui;letter-spacing:.02em;box-shadow:0 8px 20px #c96c7838;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 12px 24px #c96c7844}
+button:focus-visible{outline:3px solid #b58b40;outline-offset:4px}
+.hidden{display:none!important}
+.panel{width:min(100%,720px);margin:auto;text-align:center;animation:rise .7s ease both}
+.video-wrap{background:#fff;border:8px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 55px #775b4a20}
+video{display:block;width:100%;max-height:72vh;background:#211b22}
+.subtle{font-size:1.08rem;color:#8b6c72;line-height:1.6;margin:0 0 20px}
+.action-row{margin-top:22px;min-height:55px}
+.cake-area{position:relative;margin:35px auto 20px;width:min(92vw,520px);height:350px;display:flex;align-items:end;justify-content:center}
+.cake{position:relative;width:360px;height:275px;max-width:85vw;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;padding-bottom:10px;filter:drop-shadow(0 14px 12px #4c27301c)}
+.layer{height:39px;width:var(--w);background:linear-gradient(90deg,#b96858,#e9a58d 22%,#f2c2a9 48%,#d78370 78%,#b96858);border:3px solid #fff0e6;border-radius:13px 13px 17px 17px;margin-top:-3px;position:relative;box-shadow:inset 0 -7px 0 #a94e4930,inset 0 5px 0 #fff8}
+.layer:nth-child(even){background:linear-gradient(90deg,#d7a75d,#f5d58b 25%,#fff0bd 50%,#e6bd70 80%,#c68f49)}
+.layer:before{content:"";position:absolute;top:-5px;left:4%;width:92%;height:12px;border-radius:50%;background:#fff0d8;box-shadow:0 2px 0 #e6b6a0}
+.layer:after{content:"";position:absolute;left:12%;top:12px;width:7px;height:7px;border-radius:50%;background:#fff8e7;box-shadow:48px 8px #fff8e7,105px -2px #fff8e7,165px 8px #fff8e7,225px -2px #fff8e7}
+.layer:nth-child(1){--w:56%}.layer:nth-child(2){--w:64%}.layer:nth-child(3){--w:72%}.layer:nth-child(4){--w:80%}.layer:nth-child(5){--w:88%}.layer:nth-child(6){--w:96%}
+.candle{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:10px;height:52px;border-radius:5px;background:repeating-linear-gradient(135deg,#fff 0 7px,#e77d89 7px 13px);z-index:3}
+.flame{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:14px;height:20px;background:radial-gradient(ellipse at 50% 65%,#fff4b0 0 20%,#ffb94d 48%,#f0783e 70%);border-radius:70% 30% 65% 35%;animation:flicker .65s infinite alternate}
+.knife{position:absolute;z-index:5;top:18px;right:3%;font-size:90px;transform:rotate(-28deg) translateY(-180px);opacity:0;transform-origin:70% 70%;pointer-events:none}
+.cake-area.cutting .knife{animation:cut 1.5s ease-in-out forwards}
+.cake-area.cutting .cake{animation:split 1.4s 1s ease forwards}
+.cake-area.cut .cake{transform:translateX(-8px)}
+.cut-line{position:absolute;z-index:4;top:68px;left:50%;height:190px;width:3px;background:#fff9e8;opacity:0;transform:rotate(8deg)}
+.cake-area.cut .cut-line{opacity:1}
+.postcard{width:min(100%,560px);margin:24px auto 0;background:#fffdf8;padding:16px 16px 24px;border:1px solid #ead9c8;box-shadow:0 20px 55px #775b4a20;transform:rotate(-1deg);animation:rise .8s ease both}
+.postcard img{display:block;width:100%;max-height:460px;object-fit:contain;background:#f7f0e8}
+.postcard h2{font-weight:500;font-size:clamp(1.7rem,5vw,2.6rem);margin:20px 0 6px;color:#a84f61}
+.postcard p{margin:0;color:#80636a;font-size:1.08rem;line-height:1.6}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flicker{to{transform:translateX(-50%) rotate(8deg) scale(.9)}}
+@keyframes cut{0%{opacity:0;transform:rotate(-28deg) translateY(-180px)}35%{opacity:1}70%{transform:rotate(8deg) translateY(80px)}100%{opacity:0;transform:rotate(22deg) translateY(180px)}}
+@keyframes split{to{transform:translateX(-9px) rotate(-1deg)}}
+@media(max-width:480px){.cat{height:230px}.cake-area{height:300px}.cake{height:235px}.layer{height:34px}.knife{font-size:70px;right:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="scene" id="welcome">
+<h1>A little note for you, Chippy ♡</h1>
+<p class="note">A tiny surprise, made with lots of love.</p>
+<img class="cat" src="cat.gif" alt="A fluffy cat sticking out its tongue">
+<button id="start">Shall we start?</button>
+</section>
+<section class="panel hidden" id="videoStage">
+<h1>Just for you, Chippy</h1>
+<p class="subtle">Take a little moment and enjoy this…</p>
+<div class="video-wrap"><video id="memoryVideo" playsinline controls preload="metadata"><source src="video.mp4" type="video/mp4">Your browser does not support this video.</video></div>
+<div class="action-row"><button id="cakePrompt" class="hidden">You want cake? 🍰</button></div>
+</section>
+<section class="panel hidden" id="cakeStage">
+<h1>A cake just for you! 🎂</h1><p class="subtle">Six sweet layers, because one is never enough.</p>
+<div class="cake-area" id="cakeArea"><div class="knife" aria-hidden="true">🔪</div><div class="cake" aria-label="A six-layer celebration cake">
+<div class="layer"></div><div class="layer"></div><div class="layer"></div><div class="layer"></div><div class="layer"></div><div class="layer"></div>
+<div class="candle"><span class="flame"></span></div></div><div class="cut-line"></div></div>
+<button id="cutButton">Cut the cake ✨</button><div class="action-row"><button id="openCard" class="hidden">Open your postcard 💌</button></div>
+</section>
+<section class="panel hidden" id="cardStage">
+<h1>A little postcard for you</h1><p class="subtle">There’s one last thing waiting inside…</p>
+<div class="postcard hidden" id="postcard"><img src="chippy-photo.webp" alt="A portrait illustration for Chippy"><h2>Happy New Year, Chippy! ✨</h2><p>May your year be filled with soft moments, bright smiles, beautiful surprises, and everything your heart is wishing for. Keep shining!</p></div>
+<button id="revealCard">Open 💗</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function show(id){['welcome','videoStage','cakeStage','cardStage'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+$('start').addEventListener('click',async()=>{show('videoStage');try{await $('memoryVideo').play()}catch(e){$('memoryVideo').setAttribute('controls','')}});
+$('memoryVideo').addEventListener('ended',()=>$('cakePrompt').classList.remove('hidden'));
+$('cakePrompt').addEventListener('click',()=>show('cakeStage'));
+$('cutButton').addEventListener('click',()=>{const area=$('cakeArea');if(area.classList.contains('cut'))return;area.classList.add('cutting');$('cutButton').disabled=true;$('cutButton').textContent='A sweet slice for you…';setTimeout(()=>{area.classList.remove('cutting');area.classList.add('cut');$('openCard').classList.remove('hidden');$('cutButton').classList.add('hidden')},1550)});
+$('openCard').addEventListener('click',()=>show('cardStage'));
+$('revealCard').addEventListener('click',()=>{$('postcard').classList.remove('hidden');$('revealCard').classList.add('hidden')});
+</script>
+</body></html>
