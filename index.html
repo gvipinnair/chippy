@@ -29,7 +29,9 @@ video{width:100%;height:100%;object-fit:contain;display:block}
 .overlay{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 12px}
 .ghost{border:1px solid #fff8;border-radius:99px;min-height:46px;padding:10px 20px;color:#fff;background:#0007}
 
-.cakebox{width:min(92vw,430px,54vh)}
+.cakebox{flex:none;width:86vw;max-width:400px;margin:0 auto}
+.cakebox svg{height:auto;aspect-ratio:360/380;max-height:62vh;margin:0 auto}
+#cakeStage{gap:28px;overflow:hidden}
 svg{display:block;width:100%;height:auto;overflow:visible}
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .5s ease-in-out infinite alternate;transition:opacity .25s}
 .smoke{opacity:0}
@@ -60,9 +62,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 </head>
 <body>
 <section class="stage on" id="welcome">
-  <h1>A little note for you,<br>Chippy ♡</h1>
+  <h1>For you, Chippy ♡</h1>
   <img class="monkey" src="monkey.PNG" alt="A baby monkey holding out a red rose">
-  <p>A tiny surprise, made with lots of love.</p>
+  <p>A tiny surprise</p>
   <button class="btn" id="start">Shall we start?</button>
 </section>
 
@@ -78,9 +80,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 </section>
 
 <section class="stage" id="cakeStage">
-  <h1 id="cakeTitle">Make a wish ✨</h1>
   <div class="cakebox" id="cake">
-  <svg viewBox="0 0 360 380" role="img" aria-label="A two tier strawberry cake with three candles">
+  <svg viewBox="0 0 360 380" width="360" height="380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A two tier strawberry cake with three candles">
     <defs>
       <linearGradient id="pink" x1="0" x2="1"><stop offset="0" stop-color="#d9788a"/><stop offset=".3" stop-color="#f6a9b4"/><stop offset=".55" stop-color="#ffc3ca"/><stop offset="1" stop-color="#d07083"/></linearGradient>
       <linearGradient id="cream" x1="0" x2="1"><stop offset="0" stop-color="#f0d5bd"/><stop offset=".45" stop-color="#fffaf0"/><stop offset="1" stop-color="#e9c9b0"/></linearGradient>
@@ -116,7 +117,6 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
   <button class="envelope" id="envelope" aria-label="Open your postcard">
     <svg viewBox="0 0 320 220"><rect x="6" y="10" width="308" height="200" rx="14" fill="#f3b9bd"/><path d="M6 206L130 105h60l124 101" fill="#f8cdd0"/><path d="M8 16L160 138L312 16" fill="#eea6ae" stroke="#fff4" stroke-width="3"/><circle cx="160" cy="132" r="27" fill="#b9455c"/><path d="M160 146c-22-14-13-31 0-19c13-12 22 5 0 19Z" fill="#fff"/></svg>
   </button>
-  <p id="hint">Your postcard is here. Tap to open 💌</p>
   <div class="postcard" id="postcard" hidden>
     <img src="chippy-photo.webp" alt="A portrait illustration of Chippy">
     <h2>Happy New Year, Chippy! ✨</h2>
@@ -141,12 +141,12 @@ $('toCake').onclick=()=>{video.pause();show('cakeStage')};
 let step=0;
 $('action').onclick=()=>{
   const cake=$('cake'),b=$('action');
-  if(step===0){step=1;cake.classList.add('out');$('cakeTitle').textContent='Your wish is on its way 💫';b.textContent='Cut the cake 🔪'}
+  if(step===0){step=1;cake.classList.add('out');b.textContent='Cut the cake 🔪'}
   else if(step===1){step=2;b.disabled=true;cake.classList.add('cutting');
-    setTimeout(()=>{cake.classList.add('done');confetti();$('cakeTitle').textContent='A sweet slice for you 🍰';b.disabled=false;b.textContent='Open your postcard 💌'},1100)}
+    setTimeout(()=>{cake.classList.add('done');confetti();b.disabled=false;b.textContent='Open your postcard 💌'},1100)}
   else show('cardStage');
 };
-$('envelope').onclick=()=>{$('envelope').hidden=true;$('hint').hidden=true;$('postcard').hidden=false;confetti()};
+$('envelope').onclick=()=>{$('envelope').hidden=true;$('postcard').hidden=false;confetti()};
 
 function confetti(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
