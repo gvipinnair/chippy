@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#fff4eb">
 <title>A little surprise for Chippy ✨</title>
 <style>
-:root{--ink:#4a3440;--rose:#d96f79;--soft:#86636b}
+:root{color-scheme:only light;--ink:#4a3440;--rose:#d96f79;--soft:#86636b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:radial-gradient(circle at 15% 8%,#ffe3da 0,transparent 38%),radial-gradient(circle at 90% 90%,#f8dfe4 0,transparent 40%),#fff8f1;color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
@@ -29,20 +30,16 @@ video{width:100%;height:100%;object-fit:contain;display:block}
 .overlay{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 12px}
 .ghost{border:1px solid #fff8;border-radius:99px;min-height:46px;padding:10px 20px;color:#fff;background:#0007}
 
-.cakebox{flex:none;width:86vw;max-width:400px;margin:0 auto}
-.cakebox svg{height:auto;aspect-ratio:360/380;max-height:62vh;margin:0 auto}
+.cakebox{position:relative;flex:none;width:min(86vw,400px,58vh);aspect-ratio:360/380;margin:0 auto}
+.cakebox img{position:absolute;inset:0;width:100%;height:100%}
 #cakeStage{gap:28px;overflow:hidden}
-svg{display:block;width:100%;height:auto;overflow:visible}
-.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .5s ease-in-out infinite alternate;transition:opacity .25s}
-.smoke{opacity:0}
-.out .flame,.out .glow{opacity:0;animation:none}
-.out .smoke{animation:smoke 1.6s ease-out forwards}
-#knife{opacity:0}
+.flames{transform-origin:50% 22%;animation:flicker .5s ease-in-out infinite alternate;transition:opacity .35s}
+.out .flames{opacity:0;animation:none}
+#gap,#slice,#knife{opacity:0}
 .cutting #knife{animation:cut 1.3s ease-in-out forwards}
-#gap,#slice{opacity:0}
 .done #gap{opacity:1;transition:opacity .3s}
 .done #slice{animation:serve 1.1s cubic-bezier(.3,1.3,.5,1) forwards}
-
+.envelope img{display:block;width:100%;height:auto}
 .envelope{border:0;background:none;padding:0;width:min(76vw,320px);animation:float 2.8s ease-in-out infinite}
 .postcard{width:min(100%,430px);background:#fffdf8;padding:12px 12px 20px;border:1px solid #ead9c8;border-radius:10px;box-shadow:0 22px 50px #775b4a2e;animation:pop .8s cubic-bezier(.2,1.2,.4,1) both}
 .postcard img{display:block;width:100%;max-height:48dvh;object-fit:contain;background:#f7f0e8}
@@ -53,10 +50,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 @keyframes float{50%{transform:translateY(-9px)}}
 @keyframes pop{from{opacity:0;transform:scale(.6) rotate(-6deg)}}
-@keyframes flicker{to{transform:rotate(7deg) scale(.88,1.1)}}
-@keyframes smoke{0%{opacity:.8}100%{opacity:0;transform:translateY(-38px)}}
-@keyframes cut{0%{opacity:0;transform:translateY(-150px)}20%{opacity:1}65%,80%{opacity:1;transform:translateY(40px)}100%{opacity:0;transform:translateY(-40px)}}
-@keyframes serve{0%{opacity:1;transform:translate(0,0)}100%{opacity:1;transform:translate(112px,70px)}}
+@keyframes flicker{to{transform:scale(1.012,1.025)}}
+@keyframes cut{0%{opacity:0;transform:translateY(-39%)}20%{opacity:1}65%,80%{opacity:1;transform:translateY(11%)}100%{opacity:0;transform:translateY(-11%)}}
+@keyframes serve{0%{opacity:1;transform:translate(0,0)}100%{opacity:1;transform:translate(31.1%,18.4%)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -81,41 +77,18 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 
 <section class="stage" id="cakeStage">
   <div class="cakebox" id="cake">
-  <svg viewBox="0 0 360 380" width="360" height="380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A two tier strawberry cake with three candles">
-    <defs>
-      <linearGradient id="pink" x1="0" x2="1"><stop offset="0" stop-color="#d9788a"/><stop offset=".3" stop-color="#f6a9b4"/><stop offset=".55" stop-color="#ffc3ca"/><stop offset="1" stop-color="#d07083"/></linearGradient>
-      <linearGradient id="cream" x1="0" x2="1"><stop offset="0" stop-color="#f0d5bd"/><stop offset=".45" stop-color="#fffaf0"/><stop offset="1" stop-color="#e9c9b0"/></linearGradient>
-      <radialGradient id="halo"><stop offset="0" stop-color="#ffd36b" stop-opacity=".75"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
-      <g id="berry"><path d="M0 14C-9 8-14-1-9-7Q-4-11 0-7Q4-11 9-7C14-1 9 8 0 14Z" fill="#d8334a"/><path d="M-7-8L0-5L7-8L2-9L0-13L-2-9Z" fill="#4f8a47"/><g fill="#ffd9a0"><circle cx="-4" r="1"/><circle cx="4" cy="1" r="1"/><circle cy="6" r="1"/></g></g>
-    </defs>
-    <!-- stand -->
-    <ellipse cx="180" cy="356" rx="96" ry="13" fill="#d8bca8"/><path d="M150 322h60l14 32h-88z" fill="#ead6c4"/><ellipse cx="180" cy="318" rx="165" ry="25" fill="#f6e8da" stroke="#dcc0a8" stroke-width="3"/>
-    <!-- bottom tier -->
-    <path d="M50 222V300C50 336 310 336 310 300V222Z" fill="url(#pink)"/><path d="M50 270C50 306 310 306 310 270V284C310 320 50 320 50 284Z" fill="url(#cream)"/>
-    <ellipse cx="180" cy="222" rx="130" ry="26" fill="url(#cream)"/>
-    <path d="M50 222C50 258 310 258 310 222v16q-10 24-22 4q-8 40-25 10q-14 20-28 8q-10 38-27 5q-18 16-34 5q-14 40-31-1q-15 20-31-5q-10 32-27-4q-14 18-25-6q-16 26-30-8Z" fill="url(#cream)"/>
-    <!-- top tier -->
-    <path d="M95 152V214C95 240 265 240 265 214V152Z" fill="url(#pink)"/>
-    <ellipse cx="180" cy="152" rx="85" ry="19" fill="url(#cream)"/>
-    <path d="M95 152C95 178 265 178 265 152v12q-9 26-22 5q-10 34-26 6q-14 14-26 5q-12 36-28 0q-15 16-29-3q-12 28-26-5q-16 18-27-8Z" fill="url(#cream)"/>
-    <g transform="translate(138 114)"><circle class="glow" cy="-24" r="30" fill="url(#halo)"/><rect x="-4.5" y="-6" width="9" height="44" rx="3" fill="#fff"/><path d="M-4.5 4l9-6v7l-9 6zM-4.5 20l9-6v7l-9 6z" fill="#e77d89"/><path d="M0-6v-5" stroke="#5a3b33" stroke-width="2"/><g class="flame"><path d="M0-34C9-22 9-11 0-10C-9-11-9-22 0-34Z" fill="#ffab3d"/><path d="M0-25C4-19 4-13 0-13C-4-13-4-19 0-25Z" fill="#fff3b0"/></g><path class="smoke" d="M0-12c-8-8 8-12 0-22" fill="none" stroke="#a99" stroke-width="2.5" stroke-linecap="round"/></g>
-    <g transform="translate(180 106)"><circle class="glow" cy="-24" r="30" fill="url(#halo)"/><rect x="-4.5" y="-6" width="9" height="44" rx="3" fill="#fff"/><path d="M-4.5 4l9-6v7l-9 6zM-4.5 20l9-6v7l-9 6z" fill="#e77d89"/><path d="M0-6v-5" stroke="#5a3b33" stroke-width="2"/><g class="flame"><path d="M0-34C9-22 9-11 0-10C-9-11-9-22 0-34Z" fill="#ffab3d"/><path d="M0-25C4-19 4-13 0-13C-4-13-4-19 0-25Z" fill="#fff3b0"/></g><path class="smoke" d="M0-12c-8-8 8-12 0-22" fill="none" stroke="#a99" stroke-width="2.5" stroke-linecap="round"/></g>
-    <g transform="translate(222 114)"><circle class="glow" cy="-24" r="30" fill="url(#halo)"/><rect x="-4.5" y="-6" width="9" height="44" rx="3" fill="#fff"/><path d="M-4.5 4l9-6v7l-9 6zM-4.5 20l9-6v7l-9 6z" fill="#e77d89"/><path d="M0-6v-5" stroke="#5a3b33" stroke-width="2"/><g class="flame"><path d="M0-34C9-22 9-11 0-10C-9-11-9-22 0-34Z" fill="#ffab3d"/><path d="M0-25C4-19 4-13 0-13C-4-13-4-19 0-25Z" fill="#fff3b0"/></g><path class="smoke" d="M0-12c-8-8 8-12 0-22" fill="none" stroke="#a99" stroke-width="2.5" stroke-linecap="round"/></g>
-    <use href="#berry" x="112" y="148"/><use href="#berry" x="159" y="163"/><use href="#berry" x="203" y="163"/><use href="#berry" x="248" y="148"/>
-    <use href="#berry" x="70" y="217"/><use href="#berry" x="290" y="217"/><use href="#berry" x="118" y="241"/><use href="#berry" x="242" y="241"/>
-    <!-- cut opening -->
-    <g id="gap"><path d="M154 247L206 247V324Q180 327 154 324Z" fill="#f3cd8e"/><path d="M154 268h52M154 297h52" stroke="#fff6e6" stroke-width="9"/><path d="M154 282h52" stroke="#d8526a" stroke-width="6"/><path d="M154 247v77" stroke="#b9785a" stroke-width="3" opacity=".5"/></g>
-    <!-- served slice -->
-    <g id="slice"><ellipse cx="192" cy="327" rx="48" ry="11" fill="#fff" stroke="#dcc0a8" stroke-width="2"/><path d="M156 264L216 248L228 262V312L168 326L156 312Z" fill="#f3cd8e"/><path d="M168 278v48l-12-14v-48z" fill="#e39aa4"/><path d="M168 278L228 262M168 294L228 278" stroke="#fff6e6" stroke-width="8"/><path d="M168 309L228 294" stroke="#d8526a" stroke-width="6"/><path d="M156 264L216 248L228 262L168 278Z" fill="#fffaf0"/><use href="#berry" x="196" y="252"/></g>
-    <g id="knife"><path d="M174 150h12V245q-6 16-12 0Z" fill="#dfe5ea" stroke="#9aa6b0" stroke-width="1.5"/><rect x="172" y="104" width="16" height="48" rx="7" fill="#7a4a3b"/></g>
-  </svg>
+  <img src="cake-base.png" alt="A two tier strawberry cake with three candles">
+  <img class="flames" src="cake-flames.png" alt="">
+  <img id="gap" src="cake-gap.png" alt="">
+  <img id="slice" src="cake-slice.png" alt="">
+  <img id="knife" src="cake-knife.png" alt="">
   </div>
   <button class="btn" id="action">Blow the candles 🌬️</button>
 </section>
 
 <section class="stage" id="cardStage">
   <button class="envelope" id="envelope" aria-label="Open your postcard">
-    <svg viewBox="0 0 320 220"><rect x="6" y="10" width="308" height="200" rx="14" fill="#f3b9bd"/><path d="M6 206L130 105h60l124 101" fill="#f8cdd0"/><path d="M8 16L160 138L312 16" fill="#eea6ae" stroke="#fff4" stroke-width="3"/><circle cx="160" cy="132" r="27" fill="#b9455c"/><path d="M160 146c-22-14-13-31 0-19c13-12 22 5 0 19Z" fill="#fff"/></svg>
+    <img src="envelope.png" alt="">
   </button>
   <div class="postcard" id="postcard" hidden>
     <img src="chippy-photo.webp" alt="A portrait illustration of Chippy">
